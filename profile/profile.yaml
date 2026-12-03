@@ -32,15 +32,19 @@ summaries:
 
     If you want to talk about building production AI systems, data platform architecture, GCP and FinOps engineering, cars or motorcycles, I'm around.
   linkedin: |-
-    I architect and build production data platforms and enterprise AI systems on Google Cloud. At South Pole (501 employees), I own the data platform and AI layer end to end and lead the six-person Data & Insights team.
+    Production AI needs governed data underneath it. I build both.
 
-    In 2026 I built Orca, South Pole's enterprise AI assistant. It runs deep research, generates South Pole-format documents, decks and proposals, and answers questions from governed BigQuery data using each signed-in user's IAM permissions and policy-tag masking. Within three weeks of the 2.0 release, over a quarter of the company was querying data through it; it has served 560,000+ requests at 99.99% success.
+    At South Pole (501 employees), I own the Google Cloud data platform and enterprise AI layer end to end, lead the six-person Data & Insights team, and ship production code every day in Python, SQL, TypeScript and Terraform.
 
-    Underneath Orca sits the governed platform I designed and built with the team: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster orchestration on GKE (migrated from dbt Cloud in three weeks across 1,800+ models), automated Terraform IAM governance through pull requests, and FinOps anomaly alerting across 195 GCP projects. I also authored the seven-workstream Data Foundation Plan to 2028 adopted by ExCo (~150k EUR a year banked or avoided).
+    In 2026 I built Orca, South Pole's enterprise AI assistant (Next.js on Cloud Run behind IAP, FastAPI/FastMCP, Cloud SQL, multi-agent workflows, eval-gated releases). It runs deep research, drafts South Pole-format documents, decks and proposals, and queries governed BigQuery data strictly as the signed-in user with per-user IAM and policy-tag PII masking. Within three weeks of 2.0, over a quarter of the company was querying data through it; 560,000+ requests served at 99.99% success.
 
-    Before South Pole: data engineering at Publicis Groupe (Digitas UK and Mumbai) and WPP for brands including Samsung, Formula 1 and Disney+ Hotstar.
+    Underneath Orca sits the governed platform I built with the team: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster orchestration on GKE (migrated from dbt Cloud in three weeks across 1,800+ dbt models), automated Terraform IAM governance via GitHub App pull requests, and FinOps P99 anomaly alerting across 195 GCP projects. I also authored the seven-workstream Data Foundation Plan to 2028 adopted by ExCo (~150k EUR a year banked or avoided).
 
-    Google Developer Specialist (invite-only programme), Data Science Festival mentor, and volunteer at the Museum of English Rural Life. Happy to talk about production AI systems, GCP data platforms, or Staff/Principal engineering work.
+    Stack: GCP, BigQuery, Python, SQL, TypeScript, Terraform, dbt, Dagster, Airflow, Kubernetes (GKE), Cloud Run, PostgreSQL/Cloud SQL, NoSQL/Graph DBs, Google ADK, LangGraph, CrewAI, Vercel AI SDK, RAG, MCP, Evals, OpenMetadata, Lightdash.
+
+    Before South Pole: data engineering at Publicis Groupe (Digitas UK and Mumbai) and WPP for brands including Samsung, Formula 1 and Disney+ Hotstar. Google Developer Specialist (invite-only programme), Data Science Festival mentor, and volunteer at the Museum of English Rural Life.
+
+    Happy to talk about production AI systems, GCP data platforms, or Staff/Principal IC engineering roles.
 
 roles:
   - org: South Pole
@@ -71,11 +75,11 @@ roles:
       Architect and ship the data platform, enterprise AI layer and reporting stack for the
       whole company, set the data strategy ExCo adopted, and lead the six-person team.
     linkedin_desc: |-
-      Lead a team of six (analytics engineers, analysts, data engineers) and own the data platform, data marts and reporting stack for 501 people. Author of the Data Foundation Plan, seven workstreams to 2028, adopted by ExCo with ~150k EUR a year of costs banked or avoided.
+      Built Orca, South Pole's enterprise AI assistant: deep research over governed BigQuery data, South Pole-format documents, decks and proposals, per-user IAM and policy-tag PII masking, and eval-gated monthly releases. Within three weeks of 2.0, over a quarter of the company was querying governed data through it; 560,000+ requests at 99.99% success.
 
-      Built Orca, South Pole's enterprise AI assistant: deep research grounded in company data, South Pole-format documents, decks and proposals, position-aware access. Within three weeks of the 2.0 release, over a quarter of the company was querying governed data through it; 560,000+ requests at 99.99% success.
+      Designed Orca Semantics (metadata-only semantic layer on self-hosted OpenMetadata over MCP), migrated 1,800+ dbt models from dbt Cloud to self-hosted Dagster on GKE in three weeks, retired Power BI (88 reports, 220 seats) with Lightdash, automated Terraform IAM grants via a GitHub App, and run FinOps P99 alerting across 195 GCP projects (marts query spend down 46% YoY; dbt run success 47.7% to 99.8%).
 
-      Designed Orca Semantics (governed semantic layer on OpenMetadata), replaced dbt Cloud with self-hosted Dagster in three weeks, automated access governance through pull requests, and run FinOps with P99 anomaly alerting across 195 GCP projects.
+      Author of the ExCo-adopted seven-workstream Data Foundation Plan to 2028 (~150k EUR a year banked or avoided); lead a six-person team (analytics engineers, analysts, data engineers) serving 501 employees while shipping production code daily.
 
   - org: South Pole
     unit: null
