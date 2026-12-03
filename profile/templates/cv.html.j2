@@ -141,7 +141,8 @@
   {% for e in education %}
   <div class="edu-entry">
     <div class="row"><span class="role-title">{{ e.degree }}</span><span class="loc">{{ e.location }}{% if e.years %} · {{ e.years }}{% endif %}</span></div>
-    <p class="meta">{{ e.org }} · {{ e.grade }}{% if e.get("cv_note") %} ({{ e.cv_note }}){% endif %}</p>
+    <p class="meta">{{ e.org }} · {{ e.grade }}</p>
+    {% if opts.get("show_education_desc") and e.get("desc") %}<p class="meta">{{ e.desc }}</p>{% endif %}
   </div>
   {% endfor %}
 </section>

@@ -48,6 +48,7 @@ def apply_overlay(data: dict, overlay: dict) -> dict:
         "skills_position",
         "skills_heading",
         "show_projects",
+        "show_education_desc",
         "volunteering",
         "volunteering_heading",
         "volunteering_lines",
@@ -59,7 +60,7 @@ def apply_overlay(data: dict, overlay: dict) -> dict:
         raise ProfileError(f"overlay keys not supported: {sorted(unknown)}; allowed: {sorted(allowed)}")
 
     opts = out.setdefault("cv_opts", {})
-    for opt_key in ("tagline", "skills_position", "skills_heading", "show_projects", "volunteering_heading"):
+    for opt_key in ("tagline", "skills_position", "skills_heading", "show_projects", "show_education_desc", "volunteering_heading"):
         if opt_key in overlay:
             opts[opt_key] = overlay[opt_key]
 
