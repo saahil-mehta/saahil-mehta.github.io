@@ -2,7 +2,7 @@ person:
   name: Saahil Mehta
   title: Associate Director, Data & Insights
   title_official: Associate Director, Data Leader
-  headline: "Data & AI Platform Architect | Enterprise AI, GCP, BigQuery & Governance"
+  headline: "Data & AI Platform Engineer | Production LLMs, GCP, BigQuery, Terraform, Python"
   location: London, UK
   email: self@saahil.co.uk
   phone: "+44 7537 830191"
@@ -544,7 +544,7 @@ skills_inventory:
 site:
   url: https://saahil.co.uk
   title_suffix: Saahil Mehta
-  description: "Saahil Mehta, hands-on Data & AI Platform Architect (Associate Director at South Pole). Built Orca, an enterprise AI assistant for 501 people, and the governed GCP platform under it: semantic layer, Dagster, Terraform IAM, FinOps."
+  description: "Saahil Mehta, hands-on Data & AI Platform Engineer (Associate Director at South Pole). Built Orca, an enterprise AI assistant for 501 people, and the governed GCP platform under it: semantic layer, Dagster, Terraform IAM, FinOps."
   og_image: /og.png
   stats:
     - {value: 501, prefix: "", suffix: "", label: "employees served by the data platform"}

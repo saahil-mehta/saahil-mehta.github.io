@@ -2,7 +2,7 @@
 
 ## Headline
 
-Data & AI Platform Architect | Enterprise AI, GCP, BigQuery & Governance
+Data & AI Platform Engineer | Production LLMs, GCP, BigQuery, Terraform, Python
 
 ## About
 
