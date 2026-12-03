@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import html as _html
 import re
 import sys
 from pathlib import Path
@@ -74,6 +75,43 @@ def fmt_month(value: str) -> str:
     return f"{MONTH_NAMES[int(month) - 1]} {year}"
 
 
+SKILL_LABELS = {
+    "platform": "Platform",
+    "ai": "AI",
+    "governance": "Governance",
+    "leadership": "Leadership",
+}
+
+
+def fmt_inline_md(value: str) -> str:
+    text = _html.escape(str(value), quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    return text
+
+
+def fmt_skill_label(value: str) -> str:
+    return SKILL_LABELS.get(str(value), str(value))
+
+
+def group_roles(roles: list[dict]) -> list[dict]:
+    groups: list[dict] = []
+    for role in roles:
+        key = (role.get("org"), role.get("unit"))
+        if groups and (groups[-1]["org"], groups[-1]["unit"]) == key:
+            groups[-1]["roles"].append(role)
+            groups[-1]["total_bullets"] += len(role.get("cv_bullets") or [])
+        else:
+            groups.append({
+                "org": role.get("org"),
+                "unit": role.get("unit"),
+                "location": role.get("location"),
+                "roles": [role],
+                "total_bullets": len(role.get("cv_bullets") or []),
+            })
+    return groups
+
+
 def make_env(templates: Path = TEMPLATES) -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(templates)),
@@ -84,6 +122,9 @@ def make_env(templates: Path = TEMPLATES) -> Environment:
         autoescape=False,
     )
     env.filters["month"] = fmt_month
+    env.filters["inline_md"] = fmt_inline_md
+    env.filters["skill_label"] = fmt_skill_label
+    env.filters["group_roles"] = group_roles
     return env
 
 

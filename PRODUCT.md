@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary: hiring managers and executive recruiters evaluating Saahil for Director and Head-of level data and AI roles. They arrive from LinkedIn or a CV link, skim for under a minute, and want proof of scale, leadership and shipped systems before deciding whether to reach out.
+Primary: engineering hiring managers and technical recruiters evaluating Saahil for Staff and Principal IC roles (AI Systems, Data Platforms, Forward Deployed Engineering) and hands-on technical leadership roles. They arrive from LinkedIn, GitHub or a CV link, skim for under a minute, and want proof of shipped systems, architectural judgement and daily engineering depth before deciding whether to reach out.
 
 Secondary: peers in the data and AI community (engineers, leaders, Data Science Festival mentees, Medium readers) who want depth: how the systems were built, the design decisions, the GitHub activity.
 
@@ -16,7 +16,7 @@ Both audiences are served by one site: the first group reads the statement and t
 
 ## Product Purpose
 
-A personal site that presents Saahil Mehta's work, role and record, and makes the case that he is a hands-on director: someone who sets data strategy for a company and still ships the systems himself. Success on a visit: the visitor leaves convinced of director-level scope and of technical prowess, and remembers the site.
+A personal site that presents Saahil Mehta's work, architecture and record, making the case that he is a hands-on Staff/Principal-calibre systems builder who ships production AI and data platforms end to end and also holds org-wide strategy scope. Success on a visit: the visitor leaves convinced of deep engineering judgement and production delivery, and remembers the site.
 
 ## Positioning
 

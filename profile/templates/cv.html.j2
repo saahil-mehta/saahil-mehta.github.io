@@ -4,46 +4,73 @@
 <meta charset="utf-8">
 <title>{{ person.name }} · {{ person.title }}</title>
 {% if base_href %}<base href="{{ base_href }}">{% endif %}
+{% set opts = cv_opts | default({}) %}
+{% set skills_pos = opts.get("skills_position", "top") %}
+{% set show_projects = opts.get("show_projects", true) %}
+{% set show_volunteering = opts.get("show_volunteering", true) %}
+{% set skills_heading = opts.get("skills_heading", "Core Technical Stack" if skills_pos == "top" else "Skills") %}
+{% set vol_heading = opts.get("volunteering_heading", "Recognition & Community") %}
 <style>
   @font-face { font-family: "Source Sans 3"; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
   @font-face { font-family: "Source Sans 3"; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
-  @page { size: A4; margin: 11mm 13mm 12mm; }
+  @page { size: A4; margin: 10.5mm 13mm 10.5mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif; font-size: 9.5pt; line-height: 1.3; color: #1f1f1f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  a { color: #1f5fbf; text-decoration: none; }
+  body { font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif; font-size: 9.5pt; line-height: 1.35; color: #1a1d21; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #1a56b0; text-decoration: none; }
   p, ul, h1, h2, h3 { margin: 0; }
-  header { text-align: center; padding-bottom: 7pt; border-bottom: 0.75pt solid #cfcfcf; }
-  header h1 { font-size: 20pt; font-weight: 700; letter-spacing: 0.005em; line-height: 1.1; margin-bottom: 3pt; }
-  .contact { font-size: 9pt; color: #333; }
-  .contact span + span::before { content: "\00a0\00a0·\00a0\00a0"; color: #999; }
-  section { padding-top: 6pt; }
-  section + section { margin-top: 5pt; border-top: 0.75pt solid #cfcfcf; }
-  h2 { font-size: 11pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; margin-bottom: 4pt; color: #1a1a1a; }
-  .summary { text-align: left; }
-  .entry { break-inside: avoid; margin-top: 4pt; }
+
+  header { padding-bottom: 6.5pt; border-bottom: 1.25pt solid #1a1d21; margin-bottom: 6.5pt; }
+  .header-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  header h1 { font-size: 20pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: #111315; white-space: nowrap; flex-shrink: 0; }
+  .tagline { font-size: 9.4pt; font-weight: 600; color: #1a56b0; letter-spacing: 0.01em; text-align: right; }
+  .contact { margin-top: 3pt; font-size: 8.8pt; color: #444a52; }
+  .contact span + span::before { content: "\00a0\00a0|\00a0\00a0"; color: #b4bac2; }
+
+  section { margin-top: 6.5pt; }
+  section:first-of-type { margin-top: 0; }
+  h2 { font-size: 9.4pt; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #1a56b0; border-bottom: 0.6pt solid #d5dae0; padding-bottom: 2pt; margin-bottom: 4.5pt; }
+  .summary { color: #1f2328; }
+
+  .skills-grid { display: flex; flex-direction: column; gap: 1.8pt; }
+  .skills-grid p { font-size: 9.2pt; line-height: 1.32; }
+  .skills-grid b { font-weight: 700; color: #111315; }
+
+  .entry { margin-top: 5.5pt; }
   .entry:first-of-type { margin-top: 0; }
+  .entry-keep { break-inside: avoid; }
+  .role-block { break-inside: avoid; }
+  .role-block + .role-block { margin-top: 4.5pt; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-  .row .l { font-weight: 700; font-size: 10.5pt; }
-  .row .r { font-size: 9pt; color: #333; white-space: nowrap; }
-  .row.sub .l { font-weight: 600; font-size: 9.5pt; color: #222; }
+  .org { font-weight: 700; font-size: 10.2pt; color: #111315; }
+  .loc { font-size: 8.8pt; color: #555c65; white-space: nowrap; }
+  .role-title { font-weight: 600; font-size: 9.5pt; color: #24292f; }
+  .role-context { font-weight: 400; font-style: italic; color: #555c65; font-size: 9pt; }
+  .dates { font-size: 8.8pt; font-weight: 600; color: #444a52; white-space: nowrap; }
+
+  ul { padding-left: 11.5pt; margin-top: 2pt; }
+  li { margin: 0 0 1.5pt; padding-left: 1pt; }
+  li:last-child { margin-bottom: 0; }
+  li::marker { color: #1a56b0; }
+  li b { font-weight: 600; color: #111315; }
+
   .projects li { margin-bottom: 2pt; }
-  ul { padding-left: 11pt; margin-top: 1.5pt; }
-  li { margin: 0 0 1pt; padding-left: 1pt; }
-  li::marker { color: #555; }
-  .meta { font-size: 9pt; color: #333; }
-  .skills p { margin: 0 0 1pt; }
-  .skills b { font-weight: 700; }
+  .edu-entry { break-inside: avoid; margin-top: 3pt; }
+  .edu-entry:first-of-type { margin-top: 0; }
+  .meta { font-size: 8.9pt; color: #4b525a; }
 </style>
 </head>
 <body>
 <header>
-  <h1>{{ person.name }}</h1>
+  <div class="header-top">
+    <h1>{{ person.name }}</h1>
+    {% if opts.get("tagline") %}<span class="tagline">{{ opts.get("tagline") }}</span>{% else %}<span class="tagline">{{ person.title }}</span>{% endif %}
+  </div>
   <p class="contact">
     <span>{{ person.location }}</span>
     <span><a href="mailto:{{ person.email }}">{{ person.email }}</a></span>
     {% if person.phone %}<span>{{ person.phone }}</span>{% endif %}
-    <span><a href="{{ person.links.linkedin }}">in/{{ person.links.linkedin.rstrip('/').split('/')[-1] }}</a></span>
+    <span><a href="{{ person.links.linkedin }}">linkedin.com/in/{{ person.links.linkedin.rstrip('/').split('/')[-1] }}</a></span>
     <span><a href="{{ person.links.github }}">github.com/{{ person.links.github.rstrip('/').split('/')[-1] }}</a></span>
     <span><a href="https://saahil.co.uk">saahil.co.uk</a></span>
   </p>
@@ -51,55 +78,83 @@
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">{{ summaries.cv }}</p>
+  <p class="summary">{{ summaries.cv | inline_md }}</p>
 </section>
+
+{% if skills_pos == "top" %}
+<section>
+  <h2>{{ skills_heading }}</h2>
+  <div class="skills-grid">
+    {% for group, items in skills.items() if items %}
+    <p><b>{{ group | skill_label }}:</b> {{ items | join(", ") }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section>
   <h2>Experience</h2>
-  {% for role in roles %}
-  <div class="entry">
-    <div class="row"><span class="l">{{ role.org }}{% if role.unit %}, {{ role.unit }}{% endif %}</span><span class="r">{{ role.location }}</span></div>
-    <div class="row sub"><span class="l">{{ role.title }}</span><span class="r">{{ role.start | month }} to {{ role.end | month }}</span></div>
-    <ul>
-      {% for b in role.cv_bullets %}<li>{{ b }}</li>
-      {% endfor %}
-    </ul>
+  {% for group in roles | group_roles %}
+  <div class="entry{% if group.roles | length <= 2 and group.total_bullets <= 4 %} entry-keep{% endif %}">
+    <div class="row"><span class="org">{{ group.org }}{% if group.unit %}, {{ group.unit }}{% endif %}</span><span class="loc">{{ group.location }}</span></div>
+    {% for role in group.roles %}
+    <div class="role-block">
+      <div class="row">
+        <span class="role-title">{{ role.title }}{% if role.get("context") %} <span class="role-context">({{ role.context }})</span>{% endif %}</span>
+        <span class="dates">{{ role.start | month }} to {{ role.end | month }}</span>
+      </div>
+      <ul>
+        {% for b in role.cv_bullets %}<li>{{ b | inline_md }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
   </div>
   {% endfor %}
 </section>
 
+{% if show_projects %}
+{% set visible_projects = projects | selectattr("status", "in", ["live", "in_progress"]) | list %}
+{% if visible_projects %}
 <section>
   <h2>Projects</h2>
   <ul class="projects">
-    {% for p in projects if p.status in ["live", "in_progress"] and p.get("cv", true) %}<li><b>{{ p.name }}</b> <span class="meta">({{ p.period }} · {{ p.category }}{% if p.link %} · <a href="{{ p.link }}">{{ p.link.replace('https://', '') }}</a>{% endif %})</span> {{ p.cv_line }}</li>
+    {% for p in visible_projects if p.get("cv", true) %}<li><b>{{ p.name }}</b> <span class="meta">({{ p.period }} · {{ p.category }}{% if p.link %} · <a href="{{ p.link }}">{{ p.link.replace('https://', '') }}</a>{% endif %})</span> {{ p.cv_line | inline_md }}</li>
     {% endfor %}
   </ul>
 </section>
+{% endif %}
+{% endif %}
 
+{% if show_volunteering and volunteering %}
 <section>
-  <h2>Volunteering and recognition</h2>
+  <h2>{{ vol_heading }}</h2>
   <ul>
-    {% for v in volunteering %}<li>{{ v.cv_line }}</li>
+    {% for v in volunteering %}<li>{{ v.cv_line | inline_md }}</li>
     {% endfor %}
   </ul>
 </section>
+{% endif %}
 
 <section>
   <h2>Education</h2>
   {% for e in education %}
-  <div class="entry">
-    <div class="row"><span class="l">{{ e.degree }}</span><span class="r">{{ e.location }}{% if e.years %} · {{ e.years }}{% endif %}</span></div>
-    <p class="meta">{{ e.org }} · {{ e.grade }}</p>
+  <div class="edu-entry">
+    <div class="row"><span class="role-title">{{ e.degree }}</span><span class="loc">{{ e.location }}{% if e.years %} · {{ e.years }}{% endif %}</span></div>
+    <p class="meta">{{ e.org }} · {{ e.grade }}{% if e.get("cv_note") %} ({{ e.cv_note }}){% endif %}</p>
   </div>
   {% endfor %}
 </section>
 
-<section class="skills">
-  <h2>Skills</h2>
-  <p><b>Platform:</b> {{ skills.platform | join(", ") }}</p>
-  <p><b>AI:</b> {{ skills.ai | join(", ") }}</p>
-  <p><b>Governance:</b> {{ skills.governance | join(", ") }}</p>
-  <p><b>Leadership:</b> {{ skills.leadership | join(", ") }}</p>
+{% if skills_pos != "top" %}
+<section>
+  <h2>{{ skills_heading }}</h2>
+  <div class="skills-grid">
+    {% for group, items in skills.items() if items %}
+    <p><b>{{ group | skill_label }}:</b> {{ items | join(", ") }}</p>
+    {% endfor %}
+  </div>
 </section>
+{% endif %}
 </body>
 </html>

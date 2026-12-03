@@ -105,6 +105,7 @@ const Profile = z.object({
     governance: z.array(z.string()),
     leadership: z.array(z.string()),
   }),
+  skills_inventory: z.record(z.string(), z.array(z.string())).optional(),
   site: z.object({
     url: z.string().url(),
     title_suffix: z.string(),

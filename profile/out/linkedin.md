@@ -2,19 +2,19 @@
 
 ## Headline
 
-Associate Director, Data & Insights at South Pole | Enterprise AI, data platforms, governance
+Data & AI Platform Architect | Enterprise AI, GCP, BigQuery, Governance (South Pole)
 
 ## About
 
-I lead Data & Insights at South Pole: a team of six running the data platform, data marts and reporting for 501 people, and the data strategy behind them.
+I architect and build production data platforms and enterprise AI systems on Google Cloud. At South Pole (501 employees), I own the data platform and AI layer end to end and lead the six-person Data & Insights team.
 
-In 2026 I built Orca, South Pole's enterprise AI assistant. It researches, writes South Pole-format documents, decks and proposals, and answers questions from governed company data, with each person seeing only what their role allows. Within three weeks of the 2.0 release, over a quarter of the company was querying data through it.
+In 2026 I built Orca, South Pole's enterprise AI assistant. It runs deep research, generates South Pole-format documents, decks and proposals, and answers questions from governed BigQuery data using each signed-in user's IAM permissions and policy-tag masking. Within three weeks of the 2.0 release, over a quarter of the company was querying data through it; it has served 560,000+ requests at 99.99% success.
 
-Underneath Orca sits the platform my team and I run: a semantic layer on OpenMetadata that records what our data means and who owns it, self-hosted Dagster orchestration (migrated from dbt Cloud in three weeks), automated access governance, and cost monitoring with anomaly alerting across 195 GCP projects. The Data Foundation Plan I wrote, seven workstreams to 2028, was adopted by ExCo with ~150k EUR a year of costs banked or avoided.
+Underneath Orca sits the governed platform I designed and built with the team: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster orchestration on GKE (migrated from dbt Cloud in three weeks across 1,800+ models), automated Terraform IAM governance through pull requests, and FinOps anomaly alerting across 195 GCP projects. I also authored the seven-workstream Data Foundation Plan to 2028 adopted by ExCo (~150k EUR a year banked or avoided).
 
 Before South Pole: data engineering at Publicis Groupe (Digitas UK and Mumbai) and WPP for brands including Samsung, Formula 1 and Disney+ Hotstar.
 
-I mentor through the Data Science Festival and volunteer at the Museum of English Rural Life. Happy to talk about enterprise AI, data platforms, or leading data teams.
+Google Developer Specialist (invite-only programme), Data Science Festival mentor, and volunteer at the Museum of English Rural Life. Happy to talk about production AI systems, GCP data platforms, or Staff/Principal engineering work.
 
 ## Experience
 

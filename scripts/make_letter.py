@@ -56,11 +56,19 @@ def parse_letter(path: Path) -> dict:
     paragraphs = [inline(" ".join(p.split())) for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
     if not paragraphs:
         raise ProfileError(f"{path} has no body paragraphs")
-    fields = {k: None for k in ("date", "recipient", "company", "role", "greeting", "signoff")}
+    fields = {k: None for k in ("date", "recipient", "company", "role", "greeting", "signoff", "logo")}
     unknown = set(meta) - set(fields)
     if unknown:
         raise ProfileError(f"front matter keys not supported: {sorted(unknown)}; allowed: {sorted(fields)}")
-    return {**fields, **meta, "paragraphs": paragraphs}
+    merged = {**fields, **meta, "paragraphs": paragraphs, "logo_uri": None}
+    if merged["logo"]:
+        logo_path = Path(str(merged["logo"]))
+        if not logo_path.is_absolute():
+            logo_path = (path.parent / logo_path).resolve()
+        if not logo_path.exists():
+            raise ProfileError(f"letter logo not found: {logo_path}")
+        merged["logo_uri"] = logo_path.as_uri()
+    return merged
 
 
 def render_html(data: dict, letter: dict, base_href: str = "") -> str:

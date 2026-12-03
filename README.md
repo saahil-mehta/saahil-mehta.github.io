@@ -31,7 +31,8 @@ scripts/
 ├── assert-html.mjs     # Post-build checks on dist/
 ├── make_og.py          # Renders scripts/og-template.html to public/og.png (run when the headline changes)
 ├── make_cv.py          # YAML -> public/Saahil-Mehta-Resume.pdf via profile/templates/cv.html.j2 (render | --check | --overlay)
-└── make_letter.py      # Markdown cover letter -> PDF in the resume's typography
+├── make_letter.py      # Markdown cover letter -> PDF in Google Sans with optional top-left company logo
+└── apply.py            # Repeatable JD tailoring workflow (init | render | lookup | list) into APPLICATIONS_DIR
 
 ```
 
@@ -58,7 +59,27 @@ Other assets: portrait still at `public/portrait-still.webp` (generated from `pu
 
 ## Tailored applications
 
-`applications/` is gitignored. For one role, write `applications/<slug>/overlay.yaml` (keys: `summary`, `title`, `role_bullets`, `projects`, `skills`) and render a tailored CV with `python scripts/make_cv.py --overlay applications/<slug>/overlay.yaml --out applications/<slug>/cv.pdf`; write `applications/<slug>/letter.md` and render it with `python scripts/make_letter.py ... --out ...`. Overlays select, order and reword; the facts stay in `profile.yaml`. See `CLAUDE.md` for the working rules.
+Tailored applications stay outside git. Copy `.env.example` to `.env.local` (gitignored) and set `APPLICATIONS_DIR` to your local folder (falls back to gitignored `applications/`).
+
+Each role lives under `<APPLICATIONS_DIR>/<company>/<position>/`:
+
+- `jd.md`: raw job description and URL
+- `overlay.yaml`: selections, ordering and rewording from `profile/profile.yaml` (never new facts)
+- `letter.md` (optional): cover letter with YAML front matter (`date`, `recipient`, `company`, `role`, `logo`, `greeting`, `signoff`)
+
+Filenames carry a 6-character hash derived from `sha256("<company>/<position>".lower())[:6]`:
+
+- `Saahil-Mehta-Resume-<hash6>.pdf` (the public resume keeps no suffix: `Saahil-Mehta-Resume.pdf`)
+- `Saahil-Mehta-Cover-Letter-<hash6>.pdf`
+
+```bash
+python scripts/apply.py init google/staff-fde-data-cloud --letter
+python scripts/apply.py render google/staff-fde-data-cloud
+python scripts/apply.py lookup <hash6>
+python scripts/apply.py list
+```
+
+`render` enforces the page limits (2 pages CV, 1 page cover letter) and zero em dashes, checks overlay numerals against `profile.yaml`, prints JD technical keyword coverage, and writes PNG previews to `/tmp/apply-previews/` for visual inspection. See `CLAUDE.md` for the working rules.
 
 ## Machine-readable
 

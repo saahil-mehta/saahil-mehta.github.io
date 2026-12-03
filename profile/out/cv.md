@@ -4,21 +4,21 @@ Associate Director, Data & Insights · London, UK · self@saahil.co.uk · https:
 
 ## Summary
 
-Associate Director leading a six-person data and insights team at South Pole, a 501-person climate solutions company. Built Orca, the company's enterprise AI assistant, and the governed platform underneath it: a semantic layer on OpenMetadata, self-hosted Dagster orchestration, automated access governance and FinOps across 195 GCP projects. Author of the data strategy adopted by ExCo, with ~150k EUR a year banked or avoided in its plan. Hands-on across GCP, BigQuery, Terraform, dbt, Dagster, FastAPI and LLM systems.
+Data and AI platform engineer shipping production code every day on Google Cloud. Architected and built Orca, South Pole's enterprise AI assistant for 501 employees, and the governed platform underneath it: OpenMetadata semantic layer, self-hosted Dagster on GKE, Terraform IAM automation and FinOps across 195 GCP projects. Author of the ExCo-adopted data strategy (~150k EUR/yr banked or avoided); currently Associate Director leading a six-person team. Python, SQL, TypeScript, Terraform, BigQuery, dbt, Dagster, FastAPI and multi-agent LLM systems.
 
 ## Experience
 
 ### Associate Director, Data & Insights
 South Pole · London / Remote · Jul 2026 to Present
 
-- Own the company data strategy: defined, costed and secured ExCo endorsement for the Data Foundation Plan, a roadmap to 2028 across seven workstreams (semantic layer, orchestration, visualisation, AI platform, data quality at scale, access governance, SLAs). Lead a team of six serving 501 employees.
 - Built Orca, South Pole's enterprise AI assistant: deep research grounded in company data, South Pole-format documents, decks and sales proposals, position-aware access. Within three weeks of the 2.0 release, 131 employees, over a quarter of the company, were querying governed data through it; 560,000+ requests served at 99.99% success.
 - Designed Orca Semantics, a governed semantic layer on self-hosted OpenMetadata: version-controlled definitions, named domain owners, streamed into Orca as context and underpinning the visualisation layer.
 - Replaced dbt Cloud with self-hosted Dagster on GKE in three weeks, validated by shadow runs across 1,800+ models matching production output, avoiding a three-year lock-in quoted at over 50k EUR a year. Deploys run without a human step.
 - Replaced Power BI (88 reports, 220 licensed seats) with Orca Visuals, ending about CHF 25,000 a year of licences; Orca Semantics on open-source OpenMetadata and GCP-native observability avoid ~60k EUR a year of paid tooling.
-- Took platform incidents from one every two days to roughly one a month with proactive alerting and self-healing pipelines.
-- Automated data access governance: a self-service portal opens IAM grant pull requests through a GitHub App, returning 40+ hours a month to the team.
 - FinOps across 195 GCP projects: anomaly dashboard with P99 alerting caught a 6x BigQuery spend spike in March 2026 and returned it to baseline; marts query spend down 46% year on year.
+- Automated data access governance: a self-service portal opens IAM grant pull requests through a GitHub App, returning 40+ hours a month to the team.
+- Took platform incidents from one every two days to roughly one a month with proactive alerting and self-healing pipelines.
+- Own the company data strategy: defined, costed and secured ExCo endorsement for the Data Foundation Plan, a roadmap to 2028 across seven workstreams (semantic layer, orchestration, visualisation, AI platform, data quality at scale, access governance, SLAs). Lead a team of six serving 501 employees.
 - Codified five rotating admin roles (support, sprint, access, reliability, tech debt) as runbooks and AI-assisted skills; set the team's AI harness standards and moved delivery to product-based thinking.
 
 ### Lead Specialist, Data Engineering
@@ -89,7 +89,7 @@ Publicis Groupe, Digitas Mumbai · Mumbai · Jul 2019 to Dec 2020
 
 ## Skills
 
-- Platform: GCP, BigQuery, Terraform, Dagster, dbt, Airflow, Cloud Run, GKE, Cloud SQL, GitHub Actions, Python, SQL, TypeScript
-- AI: LLM applications, RAG, MCP, Agents, Evals, Vertex AI, Gemini, Claude, FastAPI, FastMCP
-- Governance: OpenMetadata, IAM, Policy tags and PII masking, Data quality, FinOps, Access governance
-- Leadership: Team leadership, Data strategy, ExCo communication, Product thinking, Mentoring, Hiring and development
+- Platform: GCP, BigQuery, Cloud SQL, PostgreSQL, NoSQL, Graph DBs, Terraform, Dagster, dbt, Airflow, Cloud Run, GKE, Python, SQL, TypeScript
+- AI: Multi-agent systems, Google ADK, LangGraph, CrewAI, Vercel AI SDK, RAG, MCP, Evals, Vertex AI, Gemini, Claude, FastAPI, FastMCP
+- Governance: OpenMetadata, IAM, Policy tags & PII masking, Data quality, Cloud Monitoring, FinOps, Access governance
+- Leadership: Team leadership, Data strategy, ExCo communication, Product thinking, Mentoring, Hiring & development

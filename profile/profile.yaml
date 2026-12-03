@@ -2,7 +2,7 @@ person:
   name: Saahil Mehta
   title: Associate Director, Data & Insights
   title_official: Associate Director, Data Leader
-  headline: "Associate Director, Data & Insights at South Pole | Enterprise AI, data platforms, governance"
+  headline: "Data & AI Platform Architect | Enterprise AI, GCP, BigQuery, Governance (South Pole)"
   location: London, UK
   email: self@saahil.co.uk
   phone: "+44 7537 830191"
@@ -14,33 +14,33 @@ person:
 
 summaries:
   cv: >-
-    Associate Director leading a six-person data and insights team at South Pole, a
-    501-person climate solutions company. Built Orca, the company's enterprise AI
-    assistant, and the governed platform underneath it: a semantic layer on
-    OpenMetadata, self-hosted Dagster orchestration, automated access governance and
-    FinOps across 195 GCP projects. Author of the data strategy adopted by ExCo, with
-    ~150k EUR a year banked or avoided in its plan. Hands-on across GCP, BigQuery,
-    Terraform, dbt, Dagster, FastAPI and LLM systems.
+    Data and AI platform engineer shipping production code every day on Google Cloud.
+    Architected and built Orca, South Pole's enterprise AI assistant for 501 employees,
+    and the governed platform underneath it: OpenMetadata semantic layer, self-hosted
+    Dagster on GKE, Terraform IAM automation and FinOps across 195 GCP projects. Author
+    of the ExCo-adopted data strategy (~150k EUR/yr banked or avoided); currently
+    Associate Director leading a six-person team. Python, SQL, TypeScript, Terraform,
+    BigQuery, dbt, Dagster, FastAPI and multi-agent LLM systems.
   site_bio: |-
-    I build data platforms that are reliable by design. The best infrastructure is the kind you don't notice. It works quietly and scales without surprises.
+    I build data and AI platforms that are reliable by design. The best infrastructure is the kind you don't notice. It works quietly and scales without surprises.
 
-    I'm Associate Director, Data & Insights at [South Pole](https://www.southpole.com), where I lead a team of six and own the data platform, the data marts and the reporting stack for a company of 500. Most of my time goes into Orca, the enterprise AI assistant I built for the business, and the governed platform underneath it: a semantic layer that tells Orca what our data means, self-hosted orchestration, access governance that runs itself, and cost monitoring across every GCP project we have.
+    At [South Pole](https://www.southpole.com), I architect and ship the data platform, enterprise AI layer and reporting stack for 501 people, alongside leading the six-person team as Associate Director, Data & Insights. Most of my time goes into Orca, the enterprise AI assistant I built for the business, and the governed platform underneath it: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster orchestration on GKE, Terraform access governance that runs itself, and cost monitoring across 195 GCP projects.
 
     Based in Reading. I mentor early-career data people through the Data Science Festival and volunteer at the Museum of English Rural Life (MERL), where I built an OCR + two-stage LLM pipeline that turned nine years of handwritten visitor cards into searchable data and a report for the leadership team.
 
     Weekends involve cars (especially routes like Hardknott Pass), PC building, and reading the Gita and the Stoics. I also have a tendency to hoard cables 'just in case' (recovering, slowly).
 
-    If you want to talk about building AI systems people actually use, leading data teams, cars, motorcycles, or optimising your data/infra/cloud, I'm around.
+    If you want to talk about building production AI systems, data platform architecture, GCP and FinOps engineering, cars or motorcycles, I'm around.
   linkedin: |-
-    I lead Data & Insights at South Pole: a team of six running the data platform, data marts and reporting for 501 people, and the data strategy behind them.
+    I architect and build production data platforms and enterprise AI systems on Google Cloud. At South Pole (501 employees), I own the data platform and AI layer end to end and lead the six-person Data & Insights team.
 
-    In 2026 I built Orca, South Pole's enterprise AI assistant. It researches, writes South Pole-format documents, decks and proposals, and answers questions from governed company data, with each person seeing only what their role allows. Within three weeks of the 2.0 release, over a quarter of the company was querying data through it.
+    In 2026 I built Orca, South Pole's enterprise AI assistant. It runs deep research, generates South Pole-format documents, decks and proposals, and answers questions from governed BigQuery data using each signed-in user's IAM permissions and policy-tag masking. Within three weeks of the 2.0 release, over a quarter of the company was querying data through it; it has served 560,000+ requests at 99.99% success.
 
-    Underneath Orca sits the platform my team and I run: a semantic layer on OpenMetadata that records what our data means and who owns it, self-hosted Dagster orchestration (migrated from dbt Cloud in three weeks), automated access governance, and cost monitoring with anomaly alerting across 195 GCP projects. The Data Foundation Plan I wrote, seven workstreams to 2028, was adopted by ExCo with ~150k EUR a year of costs banked or avoided.
+    Underneath Orca sits the governed platform I designed and built with the team: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster orchestration on GKE (migrated from dbt Cloud in three weeks across 1,800+ models), automated Terraform IAM governance through pull requests, and FinOps anomaly alerting across 195 GCP projects. I also authored the seven-workstream Data Foundation Plan to 2028 adopted by ExCo (~150k EUR a year banked or avoided).
 
     Before South Pole: data engineering at Publicis Groupe (Digitas UK and Mumbai) and WPP for brands including Samsung, Formula 1 and Disney+ Hotstar.
 
-    I mentor through the Data Science Festival and volunteer at the Museum of English Rural Life. Happy to talk about enterprise AI, data platforms, or leading data teams.
+    Google Developer Specialist (invite-only programme), Data Science Festival mentor, and volunteer at the Museum of English Rural Life. Happy to talk about production AI systems, GCP data platforms, or Staff/Principal engineering work.
 
 roles:
   - org: South Pole
@@ -51,25 +51,25 @@ roles:
     location: London / Remote
     tags: [Leadership, Enterprise AI, Data Strategy, Governance, FinOps]
     cv_bullets:
-      - "Own the company data strategy: defined, costed and secured ExCo endorsement for the Data Foundation Plan, a roadmap to 2028 across seven workstreams (semantic layer, orchestration, visualisation, AI platform, data quality at scale, access governance, SLAs). Lead a team of six serving 501 employees."
       - "Built Orca, South Pole's enterprise AI assistant: deep research grounded in company data, South Pole-format documents, decks and sales proposals, position-aware access. Within three weeks of the 2.0 release, 131 employees, over a quarter of the company, were querying governed data through it; 560,000+ requests served at 99.99% success."
       - "Designed Orca Semantics, a governed semantic layer on self-hosted OpenMetadata: version-controlled definitions, named domain owners, streamed into Orca as context and underpinning the visualisation layer."
       - "Replaced dbt Cloud with self-hosted Dagster on GKE in three weeks, validated by shadow runs across 1,800+ models matching production output, avoiding a three-year lock-in quoted at over 50k EUR a year. Deploys run without a human step."
       - "Replaced Power BI (88 reports, 220 licensed seats) with Orca Visuals, ending about CHF 25,000 a year of licences; Orca Semantics on open-source OpenMetadata and GCP-native observability avoid ~60k EUR a year of paid tooling."
-      - "Took platform incidents from one every two days to roughly one a month with proactive alerting and self-healing pipelines."
-      - "Automated data access governance: a self-service portal opens IAM grant pull requests through a GitHub App, returning 40+ hours a month to the team."
       - "FinOps across 195 GCP projects: anomaly dashboard with P99 alerting caught a 6x BigQuery spend spike in March 2026 and returned it to baseline; marts query spend down 46% year on year."
+      - "Automated data access governance: a self-service portal opens IAM grant pull requests through a GitHub App, returning 40+ hours a month to the team."
+      - "Took platform incidents from one every two days to roughly one a month with proactive alerting and self-healing pipelines."
+      - "Own the company data strategy: defined, costed and secured ExCo endorsement for the Data Foundation Plan, a roadmap to 2028 across seven workstreams (semantic layer, orchestration, visualisation, AI platform, data quality at scale, access governance, SLAs). Lead a team of six serving 501 employees."
       - "Codified five rotating admin roles (support, sprint, access, reliability, tech debt) as runbooks and AI-assisted skills; set the team's AI harness standards and moved delivery to product-based thinking."
     site_desc: >-
-      Lead a team of six and own the data platform, marts and reporting stack for 501
-      people. Built Orca, the company's enterprise AI assistant, and the governed
-      platform under it: a semantic layer on OpenMetadata, self-hosted Dagster, automated
-      access governance and FinOps across 195 GCP projects. Wrote the Data Foundation
-      Plan adopted by ExCo, ~150k EUR a year banked or avoided.
+      Architect and ship the data platform, enterprise AI layer and reporting stack for 501
+      people, alongside leading the six-person team. Built Orca, the company's enterprise AI
+      assistant, and the governed platform under it: a semantic layer on OpenMetadata,
+      self-hosted Dagster on GKE, automated access governance and FinOps across 195 GCP
+      projects. Wrote the Data Foundation Plan adopted by ExCo, ~150k EUR a year banked or
+      avoided.
     site_line: >-
-      Lead a team of six and own the data platform, marts and reporting stack for the whole
-      company. Set the data strategy the executive committee adopted, and build the systems
-      above with the team.
+      Architect and ship the data platform, enterprise AI layer and reporting stack for the
+      whole company, set the data strategy ExCo adopted, and lead the six-person team.
     linkedin_desc: |-
       Lead a team of six (analytics engineers, analysts, data engineers) and own the data platform, data marts and reporting stack for 501 people. Author of the Data Foundation Plan, seven workstreams to 2028, adopted by ExCo with ~150k EUR a year of costs banked or avoided.
 
@@ -524,15 +524,23 @@ education:
       exposure to building things from the silicon up.
 
 skills:
-  platform: [GCP, BigQuery, Terraform, Dagster, dbt, Airflow, Cloud Run, GKE, Cloud SQL, GitHub Actions, Python, SQL, TypeScript]
-  ai: [LLM applications, RAG, MCP, Agents, Evals, Vertex AI, Gemini, Claude, FastAPI, FastMCP]
-  governance: [OpenMetadata, IAM, Policy tags and PII masking, Data quality, FinOps, Access governance]
-  leadership: [Team leadership, Data strategy, ExCo communication, Product thinking, Mentoring, Hiring and development]
+  platform: [GCP, BigQuery, Cloud SQL, PostgreSQL, NoSQL, Graph DBs, Terraform, Dagster, dbt, Airflow, Cloud Run, GKE, Python, SQL, TypeScript]
+  ai: [Multi-agent systems, Google ADK, LangGraph, CrewAI, Vercel AI SDK, RAG, MCP, Evals, Vertex AI, Gemini, Claude, FastAPI, FastMCP]
+  governance: [OpenMetadata, IAM, Policy tags & PII masking, Data quality, Cloud Monitoring, FinOps, Access governance]
+  leadership: [Team leadership, Data strategy, ExCo communication, Product thinking, Mentoring, Hiring & development]
+
+# Full technical inventory beyond the concise default CV lists; read by scripts/apply.py
+# when checking JD coverage so tailoring never misses a real capability.
+skills_inventory:
+  ai_agents: [Google ADK, LangGraph, CrewAI, Vercel AI SDK, Multi-agent systems, Deep research agents, Eval harnesses, RAG, MCP, FastMCP, Vertex AI, Gemini, Claude, Multimodal LLMs, Machine learning, NLP]
+  databases: [BigQuery, Cloud SQL, PostgreSQL, NoSQL, Graph DBs, Data lakes, Lakehouse architecture]
+  cloud_infra: [GCP, GKE, Kubernetes, Cloud Run, Cloud Build, Cloud Monitoring, Identity-Aware Proxy, Terraform, Pulumi, Docker, GitHub Actions, CI/CD, FinOps]
+  data_eng: [Python, SQL, TypeScript, Next.js, FastAPI, dbt, Dagster, Airflow, Cloud Composer, OpenMetadata, Lightdash, Looker Studio, Power BI, ETL, ELT, Streaming]
 
 site:
   url: https://saahil.co.uk
   title_suffix: Saahil Mehta
-  description: "Saahil Mehta, Associate Director, Data & Insights at South Pole. Built Orca, an enterprise AI assistant for 501 people, and the governed data platform under it: semantic layer, Dagster, access governance, FinOps."
+  description: "Saahil Mehta, hands-on Data & AI Platform Architect (Associate Director at South Pole). Built Orca, an enterprise AI assistant for 501 people, and the governed GCP platform under it: semantic layer, Dagster, Terraform IAM, FinOps."
   og_image: /og.png
   stats:
     - {value: 501, prefix: "", suffix: "", label: "employees served by the data platform"}
@@ -549,20 +557,20 @@ site:
       - {label: Instagram, href: "https://www.instagram.com/orielstories"}
       - {label: TikTok, href: "https://www.tiktok.com/@oriel.stories"}
   narrative:
-    statement: "I lead data and AI at South Pole, and I still ship the systems myself."
-    statement_key: "still ship the systems myself"
+    statement: "Production AI needs governed data underneath it. I build both."
+    statement_key: "I build both"
     role_line: "Associate Director, Data & Insights · South Pole · London"
     portrait_caption: "Saahil Mehta, South Pole, 2026"
     now:
-      - "I lead a team of six and own the data platform, the marts and the reporting stack for the whole company."
-      - "Most of my time goes into Orca, the enterprise AI assistant I built for the business, and the governed platform underneath it: a semantic layer that tells Orca what our data means, self-hosted orchestration, access governance that runs itself, and cost monitoring across every project we have."
-      - "I wrote the data strategy the executive committee adopted, and I commit code most days."
+      - "At South Pole, I built Orca for the whole company and rebuilt the GCP data platform underneath it while leading the six-person team."
+      - "That spans modular Terraform infrastructure, self-hosted Dagster orchestration, a semantic layer on OpenMetadata, automated IAM pull requests and FinOps across every project we run."
+      - "I wrote the data strategy ExCo adopted and ship production code daily across Python, SQL, TypeScript and Terraform."
     ledes:
-      work: "The systems in production at South Pole, designed and built by me with the team."
+      work: "Production systems designed and built at South Pole."
       shipping: "Commits over the last twelve months, live from GitHub."
       experience: "Seven years across South Pole, Publicis Groupe and WPP."
       beyond: "Mentoring, a museum archive, and where I studied."
-      contact: "About building AI systems people actually use, leading data teams, or your data and cloud estate."
+      contact: "About production AI systems, data platform architecture, GCP and FinOps, or senior IC engineering work."
       platform: "The systems in production, what each one does and what flows between them."
       plan: "Where each workstream of the Data Foundation Plan stands, from autumn 2026 to spring 2027."
     end_card: "Let's talk."

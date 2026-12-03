@@ -7,37 +7,120 @@
 <style>
   @font-face { font-family: "Source Sans 3"; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
   @font-face { font-family: "Source Sans 3"; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
-  @page { size: A4; margin: 18mm 20mm 20mm; }
+  @page { size: A4; margin: 18mm 20mm 18mm; }
+  * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f1f1f; }
-  a { color: #1f5fbf; text-decoration: none; }
-  p { margin: 0 0 9pt; }
-  header { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; padding-bottom: 8pt; margin-bottom: 18pt; border-bottom: 0.75pt solid #cfcfcf; }
-  header h1 { font-size: 16pt; font-weight: 700; margin: 0; }
-  header .contact { font-size: 9pt; color: #333; text-align: right; }
-  .meta { color: #333; margin-bottom: 14pt; }
-  .meta p { margin: 0; }
+  body {
+    font-family: "Google Sans", "Source Sans 3", Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.52;
+    color: #1a1d21;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: #1a56b0; text-decoration: none; }
+  p { margin: 0 0 10.5pt; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16pt;
+    padding-bottom: 12pt;
+    margin-bottom: 20pt;
+    border-bottom: 1.25pt solid #1a1d21;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12pt;
+    min-height: 26pt;
+  }
+  .company-logo {
+    max-height: 28pt;
+    max-width: 135pt;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .sender-name {
+    font-size: 17pt;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #111315;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .sender-right {
+    text-align: right;
+  }
+  .sender-right .sender-title {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #111315;
+    margin: 0 0 2pt;
+  }
+  .contact {
+    font-size: 8.6pt;
+    color: #4b525a;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .meta {
+    margin-bottom: 16pt;
+    padding-left: 9pt;
+    border-left: 2pt solid #1a56b0;
+  }
+  .meta p {
+    margin: 0 0 1.5pt;
+    font-size: 9.4pt;
+    color: #444a52;
+  }
+  .meta .role-line {
+    font-size: 10.2pt;
+    font-weight: 700;
+    color: #111315;
+    margin-top: 3pt;
+  }
+
   .body p { text-align: left; }
-  .sign { margin-top: 16pt; }
+  .body b { font-weight: 600; color: #111315; }
+  .sign { margin-top: 18pt; }
+  .sign .sig-name { font-weight: 700; color: #111315; }
 </style>
 </head>
 <body>
 <header>
-  <h1>{{ person.name }}</h1>
-  <div class="contact">{{ person.location }} · <a href="mailto:{{ person.email }}">{{ person.email }}</a>{% if person.phone %} · {{ person.phone }}{% endif %}<br>
-  <a href="{{ person.links.linkedin }}">in/{{ person.links.linkedin.rstrip('/').split('/')[-1] }}</a> · <a href="https://saahil.co.uk">saahil.co.uk</a></div>
+  <div class="brand-left">
+    {% if letter.logo_uri %}
+    <img class="company-logo" src="{{ letter.logo_uri }}" alt="{{ letter.company or '' }}">
+    {% else %}
+    <h1 class="sender-name">{{ person.name }}</h1>
+    {% endif %}
+  </div>
+  <div class="sender-right">
+    {% if letter.logo_uri %}<p class="sender-title">{{ person.name }}</p>{% endif %}
+    <p class="contact">
+      {{ person.location }} · <a href="mailto:{{ person.email }}">{{ person.email }}</a>{% if person.phone %} · {{ person.phone }}{% endif %}<br>
+      <a href="{{ person.links.linkedin }}">linkedin.com/in/{{ person.links.linkedin.rstrip('/').split('/')[-1] }}</a> · <a href="{{ person.links.github }}">github.com/{{ person.links.github.rstrip('/').split('/')[-1] }}</a> · <a href="https://saahil.co.uk">saahil.co.uk</a>
+    </p>
+  </div>
 </header>
+
 <div class="meta">
   {% if letter.date %}<p>{{ letter.date }}</p>{% endif %}
   {% if letter.recipient %}<p>{{ letter.recipient }}</p>{% endif %}
   {% if letter.company %}<p>{{ letter.company }}</p>{% endif %}
-  {% if letter.role %}<p><b>Re: {{ letter.role }}</b></p>{% endif %}
+  {% if letter.role %}<p class="role-line">Re: {{ letter.role }}</p>{% endif %}
 </div>
+
 <div class="body">
   {% if letter.greeting %}<p>{{ letter.greeting }}</p>{% endif %}
   {% for para in letter.paragraphs %}<p>{{ para }}</p>
   {% endfor %}
-  <p class="sign">{{ letter.signoff or "Kind regards," }}<br>{{ person.name }}</p>
+  <p class="sign">{{ letter.signoff or "Kind regards," }}<br><span class="sig-name">{{ person.name }}</span></p>
 </div>
 </body>
 </html>

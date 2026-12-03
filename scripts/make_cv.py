@@ -37,29 +37,108 @@ def apply_overlay(data: dict, overlay: dict) -> dict:
     import copy
 
     out = copy.deepcopy(data)
-    allowed = {"summary", "role_bullets", "projects", "skills", "title"}
+    allowed = {
+        "summary",
+        "role_bullets",
+        "role_context",
+        "merge_roles",
+        "projects",
+        "skills",
+        "skills_custom",
+        "skills_position",
+        "skills_heading",
+        "show_projects",
+        "volunteering",
+        "volunteering_heading",
+        "volunteering_lines",
+        "title",
+        "tagline",
+    }
     unknown = set(overlay) - allowed
     if unknown:
         raise ProfileError(f"overlay keys not supported: {sorted(unknown)}; allowed: {sorted(allowed)}")
+
+    opts = out.setdefault("cv_opts", {})
+    for opt_key in ("tagline", "skills_position", "skills_heading", "show_projects", "volunteering_heading"):
+        if opt_key in overlay:
+            opts[opt_key] = overlay[opt_key]
+
     if "summary" in overlay:
         out["summaries"]["cv"] = overlay["summary"]
     if "title" in overlay:
         out["person"]["title"] = overlay["title"]
+
     for title, bullets in (overlay.get("role_bullets") or {}).items():
         roles = [r for r in out["roles"] if r["title"] == title]
         if not roles:
             raise ProfileError(f"overlay names a role that does not exist: {title!r}")
         roles[0]["cv_bullets"] = list(bullets)
+
+    for title, ctx in (overlay.get("role_context") or {}).items():
+        roles = [r for r in out["roles"] if r["title"] == title]
+        if not roles:
+            raise ProfileError(f"overlay role_context names a role that does not exist: {title!r}")
+        roles[0]["context"] = ctx
+
+    for spec in (overlay.get("merge_roles") or []):
+        titles = list(spec.get("titles") or [])
+        if len(titles) < 2:
+            raise ProfileError("merge_roles entry must name at least two role titles")
+        indices = []
+        for t in titles:
+            matches = [i for i, r in enumerate(out["roles"]) if r["title"] == t]
+            if not matches:
+                raise ProfileError(f"overlay merge_roles names a role that does not exist: {t!r}")
+            indices.append(matches[0])
+        first_idx = min(indices)
+        merged_roles = [out["roles"][i] for i in sorted(indices)]
+        merged = copy.deepcopy(merged_roles[0])
+        merged["title"] = spec.get("title") or " & ".join(r["title"] for r in merged_roles)
+        merged["start"] = min(r["start"] for r in merged_roles)
+        merged["end"] = merged_roles[0]["end"]
+        if "bullets" in spec:
+            merged["cv_bullets"] = list(spec["bullets"])
+        else:
+            merged["cv_bullets"] = [b for r in merged_roles for b in r["cv_bullets"]]
+        for idx in sorted(indices, reverse=True):
+            out["roles"].pop(idx)
+        out["roles"].insert(first_idx, merged)
+
     if "projects" in overlay:
         by_name = {pr["name"]: pr for pr in out["projects"]}
         missing = [n for n in overlay["projects"] if n not in by_name]
         if missing:
             raise ProfileError(f"overlay names projects that do not exist: {missing}")
         out["projects"] = [by_name[n] for n in overlay["projects"]]
+
     for group, items in (overlay.get("skills") or {}).items():
         if group not in out["skills"]:
             raise ProfileError(f"overlay names a skills group that does not exist: {group!r}")
         out["skills"][group] = list(items)
+
+    if "skills_custom" in overlay:
+        out["skills"] = {str(k): list(v) for k, v in (overlay["skills_custom"] or {}).items()}
+
+    if "volunteering" in overlay:
+        by_name = {v["name"]: v for v in out["volunteering"]}
+        by_proj = {p["name"]: p for p in out["projects"]}
+        selected = []
+        for name in overlay["volunteering"]:
+            if name in by_name:
+                selected.append(by_name[name])
+            elif name in by_proj:
+                pr = by_proj[name]
+                selected.append({"name": pr["name"], "cv_line": f"**{pr['name']} ({pr['period']}):** {pr['cv_line']}"})
+            else:
+                raise ProfileError(f"overlay volunteering names unknown item: {name!r}")
+        out["volunteering"] = selected
+
+    for name, line in (overlay.get("volunteering_lines") or {}).items():
+        matches = [v for v in out["volunteering"] if v["name"] == name]
+        if not matches:
+            raise ProfileError(f"overlay volunteering_lines names unknown item: {name!r}")
+        matches[0]["cv_line"] = line
+
     return out
 
 
