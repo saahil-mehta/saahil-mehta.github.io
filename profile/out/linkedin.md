@@ -2,23 +2,23 @@
 
 ## Headline
 
-Data & AI Platform Architect | Enterprise AI, GCP, BigQuery, Governance (South Pole)
+Data & AI Platform Architect | Enterprise AI, GCP, BigQuery & Governance
 
 ## About
 
-Production AI needs governed data underneath it. I build both.
+I build governed data platforms and the production AI systems that run on them.
 
-At South Pole (501 employees), I own the Google Cloud data platform and enterprise AI layer end to end, lead the six-person Data & Insights team, and ship production code every day in Python, SQL, TypeScript and Terraform.
+At South Pole (501 people), I own the Google Cloud data platform and enterprise AI stack end to end, lead a team of six, and write production code daily across Python, SQL, TypeScript and Terraform.
 
-In 2026 I built Orca, South Pole's enterprise AI assistant (Next.js on Cloud Run behind IAP, FastAPI/FastMCP, Cloud SQL, multi-agent workflows, eval-gated releases). It runs deep research, drafts South Pole-format documents, decks and proposals, and queries governed BigQuery data strictly as the signed-in user with per-user IAM and policy-tag PII masking. Within three weeks of 2.0, over a quarter of the company was querying data through it; 560,000+ requests served at 99.99% success.
+My recent focus has been Orca, the enterprise AI assistant I designed and shipped for the business (Next.js on Cloud Run behind IAP, FastAPI/FastMCP, Cloud SQL, multi-agent workflows, eval-gated releases). Every BigQuery query runs as the signed-in person so IAM and policy-tag PII masking hold end to end. Within three weeks of 2.0, over a quarter of the company was querying data through it, with 560,000+ requests served at 99.99% success.
 
-Underneath Orca sits the governed platform I built with the team: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster orchestration on GKE (migrated from dbt Cloud in three weeks across 1,800+ dbt models), automated Terraform IAM governance via GitHub App pull requests, and FinOps P99 anomaly alerting across 195 GCP projects. I also authored the seven-workstream Data Foundation Plan to 2028 adopted by ExCo (~150k EUR a year banked or avoided).
+Beneath Orca sits the platform my team and I rebuilt: a metadata-only semantic layer on OpenMetadata, self-hosted Dagster on GKE (migrated from dbt Cloud in three weeks across 1,800+ models), automated Terraform IAM pull requests through a GitHub App, and FinOps anomaly alerting across 195 GCP projects. I also wrote the seven-workstream Data Foundation Plan to 2028 adopted by ExCo (~150k EUR/yr banked or avoided).
 
-Stack: GCP, BigQuery, Python, SQL, TypeScript, Terraform, dbt, Dagster, Airflow, Kubernetes (GKE), Cloud Run, PostgreSQL/Cloud SQL, NoSQL/Graph DBs, Google ADK, LangGraph, CrewAI, Vercel AI SDK, RAG, MCP, Evals, OpenMetadata, Lightdash.
+Core stack: GCP, BigQuery, Python, SQL, TypeScript, Terraform, dbt, Dagster, Airflow, Kubernetes (GKE), Cloud Run, PostgreSQL/Cloud SQL, NoSQL/Graph DBs, Google ADK, LangGraph, CrewAI, Vercel AI SDK, RAG, MCP, Evals, OpenMetadata, Lightdash.
 
-Before South Pole: data engineering at Publicis Groupe (Digitas UK and Mumbai) and WPP for brands including Samsung, Formula 1 and Disney+ Hotstar. Google Developer Specialist (invite-only programme), Data Science Festival mentor, and volunteer at the Museum of English Rural Life.
+Earlier: data engineering at Publicis Groupe (Digitas UK and Mumbai) and WPP for Samsung, Formula 1 and Disney+ Hotstar. Google Developer Specialist, Data Science Festival mentor, and volunteer at the Museum of English Rural Life.
 
-Happy to talk about production AI systems, GCP data platforms, or Staff/Principal IC engineering roles.
+Always glad to talk shop on production AI engineering, GCP data platforms, or Staff and Principal IC roles.
 
 ## Experience
 
