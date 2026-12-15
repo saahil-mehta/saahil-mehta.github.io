@@ -8,8 +8,7 @@ node_modules/
 *.scratchpad.txt
 
 # Local design docs; this repo is public
-specs/
-plans/
+docs/specs/
 __pycache__/
 .pytest_cache/
 public/vendor/
